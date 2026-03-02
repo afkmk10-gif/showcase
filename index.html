@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نماذج مواقع جاهزة</title>
+  <meta
+    name="description"
+    content="نماذج مواقع جاهزة — اختر التصميم وشاهد الديمو."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <script>
+    (function applyInitialTheme() {
+      try {
+        var stored = localStorage.getItem("showcase-theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = stored === "light" || stored === "dark" ? stored : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (_error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    }());
+  </script>
+  <link rel="stylesheet" href="./assets/css/showcase.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">واجهة العرض</a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تبديل وضع العرض"></button>
+        <a
+          id="header-wa-btn"
+          class="btn btn-secondary"
+          href="https://wa.me/584246491604"
+          target="_blank"
+          rel="noopener noreferrer"
+        >تواصل واتساب</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <p id="delivery-badge" class="delivery-badge">التسليم خلال ٢–٣ أيام حسب ضغط العمل.</p>
+      <h1>نماذج مواقع جاهزة — اختر التصميم وشاهد الديمو</h1>
+      <p class="notice-badge">ملاحظة: هذه نماذج أولية للعرض فقط. عند الطلب سننفّذ تصميمًا خاصًا بهوية محلك (الألوان، الثيم، الخط، الأقسام) بالشكل الذي يعجبك.</p>
+      <p class="hero-subtitle">٣ نماذج: مطعم • حلاق • صيدلية</p>
+      <div class="hero-actions">
+        <a
+          id="hero-wa-btn"
+          class="btn btn-primary"
+          href="https://wa.me/584246491604"
+          target="_blank"
+          rel="noopener noreferrer"
+        >تواصل واتساب</a>
+      </div>
+      <ul class="trust-list" aria-label="نقاط الثقة">
+        <li>تصميم حسب هوية محلك</li>
+        <li>متجاوب للجوال والكمبيوتر</li>
+        <li>تسليم خلال ٢–٣ أيام حسب ضغط العمل</li>
+      </ul>
+      <p class="hero-note">للتفاصيل، تواصل مباشرة مع المطوّر الرسمي عبر واتساب.</p>
+    </section>
+
+    <section class="showcase container" aria-label="نماذج الديمو">
+      <h2 class="section-title">النماذج</h2>
+      <div id="cards-grid" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-whatsapp">واتساب: +58 424-6491604</p>
+      <p id="footer-delivery">التسليم خلال ٢–٣ أيام حسب ضغط العمل.</p>
+    </div>
+  </footer>
+
+  <a
+    id="floating-wa-btn"
+    class="floating-wa"
+    href="https://wa.me/584246491604"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="تواصل واتساب"
+  >تواصل واتساب</a>
+
+  <script src="./assets/js/showcase.js" defer></script>
+</body>
+</html>

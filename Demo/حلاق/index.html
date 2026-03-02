@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prime Studio | Barber Showcase</title>
+  <style>
+    :root {
+      --accent: #00D4FF;
+      --bg-0: #070b12;
+      --bg-1: #0f1726;
+      --text: #eef4ff;
+      --muted: #9cb1c9;
+      --card: rgba(15, 25, 40, 0.72);
+      --glow: rgba(0, 212, 255, 0.35);
+      --glow-soft: rgba(0, 212, 255, 0.18);
+      --radius: 18px;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.55;
+      font-family: "Bahnschrift", "Segoe UI Variable Display", "Franklin Gothic Medium", "Trebuchet MS", "Tahoma", sans-serif;
+      background:
+        radial-gradient(circle at 14% -8%, rgba(0, 212, 255, 0.16), transparent 36%),
+        radial-gradient(circle at 90% 2%, rgba(0, 111, 218, 0.18), transparent 30%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1) 38%, #060910 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    section { scroll-margin-top: 72px; }
+    .container { width: min(1120px, 92vw); margin-inline: auto; }
+    .section { padding: 5rem 0; }
+    .heading { margin: 0 0 0.8rem; font-size: clamp(1.6rem, 2.2vw, 2.35rem); }
+    .subtitle { margin: 0 0 2rem; color: var(--muted); max-width: 62ch; }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 2rem 0 4rem;
+      overflow: clip;
+      isolation: isolate;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0.32; pointer-events: none; z-index: -1;
+    }
+    .hero-content { display: grid; gap: 1rem; max-width: 780px; }
+    .eyebrow {
+      margin: 0; color: var(--accent); text-transform: uppercase;
+      letter-spacing: 0.18em; font-size: 0.82rem; font-weight: 700;
+    }
+    h1 {
+      margin: 0; line-height: 1.02; letter-spacing: -0.03em;
+      font-size: clamp(2.35rem, 8vw, 5.1rem);
+      text-wrap: balance;
+    }
+    .hero-text { margin: 0; max-width: 62ch; color: #c6d7ee; font-size: clamp(1rem, 1.8vw, 1.18rem); }
+    .hero-meta { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid var(--border);
+      background: rgba(8, 13, 20, 0.52);
+      color: #c7d9f1;
+      border-radius: 999px;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1rem; }
+    .btn {
+      appearance: none; border: 1px solid transparent; cursor: pointer;
+      border-radius: 12px; padding: 0.85rem 1.2rem;
+      font-size: 0.95rem; font-weight: 700; letter-spacing: 0.01em;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease;
+      display: inline-flex; align-items: center; justify-content: center; min-width: 160px;
+    }
+    .btn:focus-visible, .nav-btn:focus-visible, .dot:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .btn-primary {
+      color: #031018; background: var(--accent);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset, 0 0 24px var(--glow);
+    }
+    .btn-secondary { color: #d5e6ff; border-color: var(--border); background: rgba(10, 18, 30, 0.68); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary:hover { box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 0 34px var(--glow); }
+    .btn-secondary:hover { border-color: var(--accent); background: rgba(11, 23, 36, 0.9); }
+
+    .grid { display: grid; gap: 1rem; }
+    .card {
+      background: linear-gradient(165deg, rgba(20, 31, 50, 0.72), rgba(8, 14, 24, 0.88));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 36px rgba(2, 8, 20, 0.45);
+      padding: 1.2rem;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 18px 36px rgba(2,8,20,.45), 0 0 26px var(--glow-soft); }
+
+    .services-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .service-name { margin: 0; font-size: 1.15rem; }
+    .price { margin: 0.35rem 0 0.72rem; color: var(--accent); font-size: 1.65rem; font-weight: 800; line-height: 1; }
+    .service-note { margin: 0; color: #bfd1e8; font-size: 0.95rem; }
+
+    .slider-shell {
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 2px);
+      padding: 1rem;
+      background: linear-gradient(160deg, rgba(13, 20, 32, 0.82), rgba(8, 13, 22, 0.92));
+      box-shadow: 0 18px 36px rgba(2, 8, 20, 0.45);
+    }
+    .ba-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .ba-card { border: 1px solid var(--border); border-radius: 16px; padding: 0.9rem; background: rgba(7, 13, 21, 0.72); }
+    .shot {
+      height: clamp(200px, 28vw, 275px); border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative; overflow: hidden; margin-bottom: 0.75rem;
+    }
+    .shot::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        repeating-linear-gradient(55deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 14px),
+        radial-gradient(circle at 16% 15%, rgba(255, 255, 255, 0.08), transparent 45%);
+    }
+    .ba-label { margin: 0 0 0.35rem; font-size: 1.05rem; font-weight: 700; }
+    .ba-copy { margin: 0; color: #c0d1e8; font-size: 0.94rem; }
+
+    .slider-controls {
+      margin-top: 1rem; display: flex; align-items: center; justify-content: space-between;
+      gap: 0.8rem; flex-wrap: wrap;
+    }
+    .nav-btn {
+      border: 1px solid var(--border); background: rgba(10, 18, 30, 0.76); color: #d9e9ff;
+      border-radius: 10px; padding: 0.52rem 0.82rem; font-size: 0.88rem; cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .nav-btn:hover { border-color: var(--accent); background: rgba(12, 23, 36, 0.9); }
+    .dots { display: flex; align-items: center; gap: 0.48rem; margin-inline: auto; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.36);
+      background: transparent; cursor: pointer; padding: 0; transition: transform 140ms ease, background-color 140ms ease;
+    }
+    .dot.is-active { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 16px var(--glow); transform: scale(1.06); }
+
+    .team-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .avatar {
+      width: 62px; height: 62px; border-radius: 50%; margin-bottom: 0.9rem;
+      border: 1px solid var(--accent);
+      background:
+        radial-gradient(circle at 35% 26%, rgba(255,255,255,0.25), transparent 42%),
+        linear-gradient(145deg, rgba(0,212,255,0.28), #0a121f 68%);
+      box-shadow: 0 0 20px var(--glow-soft);
+    }
+    .profile-name { margin: 0; font-size: 1.08rem; }
+    .profile-role { margin: 0.22rem 0 0.52rem; color: var(--accent); font-size: 0.9rem; text-transform: uppercase; font-weight: 700; }
+    .profile-copy { margin: 0; color: #bdd0e8; font-size: 0.94rem; }
+
+    .social-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+    .social-tile {
+      aspect-ratio: 1 / 1; border: 1px solid var(--border); border-radius: 14px; position: relative; overflow: hidden;
+      background: linear-gradient(150deg, rgba(3, 13, 22, 0.92), rgba(21, 34, 55, 0.88));
+      box-shadow: 0 18px 36px rgba(2, 8, 20, 0.45);
+    }
+    .social-tile::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 14px),
+        radial-gradient(circle at 18% 25%, rgba(0,212,255,.3), transparent 50%);
+      opacity: 0.45;
+    }
+    .social-tile span {
+      position: absolute; left: 0.55rem; bottom: 0.5rem;
+      font-size: 0.8rem; color: #d1e2f8;
+      background: rgba(6, 11, 18, 0.72); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px; padding: 0.16rem 0.42rem;
+    }
+
+    .reviews-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .stars { display: inline-flex; align-items: center; gap: 0.2rem; margin-bottom: 0.75rem; }
+    .stars svg { width: 17px; height: 17px; fill: var(--accent); filter: drop-shadow(0 0 8px var(--glow-soft)); }
+    .review-quote { margin: 0; color: #d8e7fb; font-size: 0.95rem; }
+    .reviewer { margin: 0.7rem 0 0; color: #9fb4cc; font-size: 0.88rem; }
+
+    .info-grid { grid-template-columns: 1.15fr 1fr; }
+    .map-placeholder {
+      min-height: 260px; border-radius: 16px; border: 1px solid var(--border); position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 74% 18%, rgba(0, 212, 255, 0.3), transparent 46%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 26px),
+        linear-gradient(145deg, #0f1a2c, #07111e);
+    }
+    .map-placeholder::after {
+      content: "Prime Studio";
+      position: absolute; top: 50%; left: 56%; transform: translate(-50%, -50%);
+      color: #031018; font-size: 0.82rem; font-weight: 800; background: var(--accent);
+      border-radius: 999px; padding: 0.36rem 0.66rem; box-shadow: 0 0 18px var(--glow);
+    }
+    .hours-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+    .hours-list li {
+      display: flex; justify-content: space-between; gap: 1rem; color: #d2e3f8; font-size: 0.95rem;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14); padding-bottom: 0.34rem;
+    }
+    .final-cta { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+    .footnote { margin-top: 3rem; text-align: center; color: #8ba0b9; font-size: 0.85rem; padding-bottom: 1.5rem; }
+
+    @media (max-width: 920px) {
+      .section { padding: 4.2rem 0; }
+      .social-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .info-grid { grid-template-columns: 1fr; }
+      .map-placeholder { min-height: 230px; }
+    }
+    @media (max-width: 720px) {
+      .hero { min-height: auto; padding-top: 4.8rem; }
+      .ba-grid { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .slider-controls { justify-content: center; }
+      .hours-list li { flex-direction: column; gap: 0.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="star-icon" viewBox="0 0 24 24">
+      <path d="M12 2.25l2.87 5.82 6.43.94-4.65 4.53 1.1 6.4L12 16.92 6.25 19.94l1.1-6.4L2.7 9.01l6.43-.94L12 2.25z"></path>
+    </symbol>
+  </svg>
+
+  <header class="hero" aria-labelledby="hero-title">
+    <svg class="hero-pattern" viewBox="0 0 1200 780" aria-hidden="true">
+      <defs>
+        <pattern id="gridPattern" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"></path>
+        </pattern>
+      </defs>
+      <rect width="1200" height="780" fill="url(#gridPattern)"></rect>
+      <circle cx="250" cy="180" r="180" fill="rgba(0,212,255,0.08)"></circle>
+      <circle cx="1020" cy="120" r="140" fill="rgba(0,121,255,0.08)"></circle>
+    </svg>
+
+    <div class="container hero-content">
+      <p class="eyebrow" data-biz>Prime Studio</p>
+      <h1 id="hero-title">Level Up Your Look</h1>
+      <p class="hero-text">
+        Precision cuts, sharp fades, and detail-driven beard work tailored for modern style.
+        Built for clients who want clean results and confidence that lasts all week.
+      </p>
+      <div class="hero-meta">
+        <span class="pill">Premium Grooming</span>
+        <span class="pill">Walk-ins + Appointments</span>
+        <span class="pill">Mon-Sat</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" data-wa-link target="_blank" rel="noopener noreferrer" href="https://wa.me/15551234567">Book on WhatsApp</a>
+        <a class="btn btn-secondary" id="services-cta" href="#services">View Services</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 class="heading" id="services-title">Services & Pricing</h2>
+        <p class="subtitle">Transparent prices. No guesswork. Every service includes consultation and styling finish.</p>
+        <div class="grid services-grid">
+          <article class="card"><h3 class="service-name">Haircut</h3><p class="price">$25</p><p class="service-note">Classic or modern cut with precise neckline and side cleanup.</p></article>
+          <article class="card"><h3 class="service-name">Beard</h3><p class="price">$15</p><p class="service-note">Shape, line-up, and contour work for a balanced beard profile.</p></article>
+          <article class="card"><h3 class="service-name">Fade</h3><p class="price">$30</p><p class="service-note">Low, mid, or high fade with seamless blend and texture detail.</p></article>
+          <article class="card"><h3 class="service-name">Package</h3><p class="price">$45</p><p class="service-note">Haircut + beard + hot towel finish for a full refresh session.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="before-after" aria-labelledby="before-after-title">
+      <div class="container">
+        <h2 class="heading" id="before-after-title">Before / After Showcase</h2>
+        <p class="subtitle">Simple interactive slider using placeholder cards to preview transformation style.</p>
+        <div class="slider-shell">
+          <div class="ba-grid">
+            <article class="ba-card"><div class="shot" id="before-shot"></div><h3 class="ba-label" id="before-title"></h3><p class="ba-copy" id="before-text"></p></article>
+            <article class="ba-card"><div class="shot" id="after-shot"></div><h3 class="ba-label" id="after-title"></h3><p class="ba-copy" id="after-text"></p></article>
+          </div>
+          <div class="slider-controls">
+            <button class="nav-btn" id="ba-prev" type="button" aria-label="Previous slide">Previous</button>
+            <div class="dots" id="ba-dots" aria-label="Slider indicators"></div>
+            <button class="nav-btn" id="ba-next" type="button" aria-label="Next slide">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <h2 class="heading" id="team-title">Barber Team</h2>
+        <p class="subtitle">Three specialists, one standard: clean details and consistent quality.</p>
+        <div class="grid team-grid">
+          <article class="card"><div class="avatar" aria-hidden="true"></div><h3 class="profile-name">Mason Cole</h3><p class="profile-role">Fade Specialist</p><p class="profile-copy">Known for skin fades with smooth gradients and precise edge work.</p></article>
+          <article class="card"><div class="avatar" aria-hidden="true"></div><h3 class="profile-name">Rico Allen</h3><p class="profile-role">Texture Expert</p><p class="profile-copy">Builds shape and movement for modern crops and layered styles.</p></article>
+          <article class="card"><div class="avatar" aria-hidden="true"></div><h3 class="profile-name">Jules Carter</h3><p class="profile-role">Beard Stylist</p><p class="profile-copy">Delivers sharp lines and balanced proportions for every face type.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="social-proof" aria-labelledby="social-title">
+      <div class="container">
+        <h2 class="heading" id="social-title">Social Proof</h2>
+        <p class="subtitle">Instagram-like placeholder grid for daily cuts, behind-the-scenes, and client highlights.</p>
+        <div class="grid social-grid">
+          <div class="social-tile"><span>Cut Story 01</span></div>
+          <div class="social-tile"><span>Fade Detail 02</span></div>
+          <div class="social-tile"><span>Beard Line 03</span></div>
+          <div class="social-tile"><span>Studio Reel 04</span></div>
+          <div class="social-tile"><span>Client Glow 05</span></div>
+          <div class="social-tile"><span>Texture 06</span></div>
+          <div class="social-tile"><span>Hot Towel 07</span></div>
+          <div class="social-tile"><span>Weekend 08</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <h2 class="heading" id="reviews-title">Client Reviews</h2>
+        <p class="subtitle">Consistent results, trusted service, and clean finishes that keep clients coming back.</p>
+        <div class="grid reviews-grid">
+          <article class="card">
+            <div class="stars" aria-label="5 out of 5 stars"><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg></div>
+            <p class="review-quote">"Fast booking, exact style match, and one of the cleanest fades I have had."</p><p class="reviewer">- Jordan M.</p>
+          </article>
+          <article class="card">
+            <div class="stars" aria-label="5 out of 5 stars"><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg></div>
+            <p class="review-quote">"The beard shaping was sharp but still natural. Great attention to detail."</p><p class="reviewer">- Tariq R.</p>
+          </article>
+          <article class="card">
+            <div class="stars" aria-label="5 out of 5 stars"><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg><svg><use href="#star-icon"></use></svg></div>
+            <p class="review-quote">"Booking was easy, no waiting, and the package service is worth every dollar."</p><p class="reviewer">- Alex K.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location-hours" aria-labelledby="location-title">
+      <div class="container">
+        <h2 class="heading" id="location-title">Location & Hours</h2>
+        <p class="subtitle">Find <span data-biz>Prime Studio</span> in downtown with evening slots designed for after-work appointments.</p>
+        <div class="grid info-grid">
+          <article class="card"><div class="map-placeholder" aria-label="Map placeholder"></div><p class="service-note" style="margin-top:0.85rem">123 Main Street, Downtown District</p></article>
+          <article class="card">
+            <ul class="hours-list">
+              <li><span>Monday - Thursday</span><span>10:00 AM - 8:00 PM</span></li>
+              <li><span>Friday</span><span>12:00 PM - 9:00 PM</span></li>
+              <li><span>Saturday</span><span>10:00 AM - 6:00 PM</span></li>
+              <li><span>Sunday</span><span>Closed</span></li>
+            </ul>
+            <p class="service-note" style="margin-top:0.9rem">Ready to book with <span data-biz>Prime Studio</span>? Lock your slot now.</p>
+            <div class="final-cta">
+              <a class="btn btn-primary" data-wa-link target="_blank" rel="noopener noreferrer" href="https://wa.me/15551234567">Book on WhatsApp</a>
+              <span class="pill">Ready when you are</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footnote"><div class="container">Showcase demo for <span data-biz>Prime Studio</span> - <span data-year>2026</span></div></footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var defaults = { biz: "Prime Studio", wa: "15551234567", accent: "#00D4FF" };
+      var params = new URLSearchParams(window.location.search);
+
+      function sanitizeBiz(raw) {
+        if (typeof raw !== "string") return defaults.biz;
+        var compact = raw.replace(/\s+/g, " ").trim();
+        return compact ? compact.slice(0, 48) : defaults.biz;
+      }
+
+      function sanitizeWa(raw) {
+        var digits = (raw || "").replace(/\D/g, "");
+        return (digits.length >= 7 && digits.length <= 15) ? digits : defaults.wa;
+      }
+
+      function sanitizeAccent(raw) {
+        if (typeof raw !== "string") return defaults.accent;
+        var value = raw.trim();
+        return /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(value) ? value : defaults.accent;
+      }
+
+      function hexToRgba(hex, alpha) {
+        var n = hex.replace("#", "");
+        if (n.length === 3) n = n.split("").map(function (c) { return c + c; }).join("");
+        var p = Number.parseInt(n, 16);
+        if (Number.isNaN(p)) return "rgba(0, 212, 255, " + alpha + ")";
+        return "rgba(" + ((p >> 16) & 255) + ", " + ((p >> 8) & 255) + ", " + (p & 255) + ", " + alpha + ")";
+      }
+
+      var biz = sanitizeBiz(params.get("biz"));
+      var wa = sanitizeWa(params.get("wa"));
+      var accent = sanitizeAccent(params.get("accent"));
+
+      document.documentElement.style.setProperty("--accent", accent);
+      document.documentElement.style.setProperty("--glow", hexToRgba(accent, 0.35));
+      document.documentElement.style.setProperty("--glow-soft", hexToRgba(accent, 0.18));
+
+      function accentWash(alpha) {
+        return hexToRgba(accent, alpha);
+      }
+
+      document.querySelectorAll("[data-biz]").forEach(function (el) { el.textContent = biz; });
+      document.querySelectorAll("[data-wa-link]").forEach(function (el) {
+        if (el instanceof HTMLAnchorElement) {
+          el.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hi " + biz + ", I'd like to book an appointment.");
+        }
+      });
+
+      var btnServices = document.getElementById("services-cta");
+      var secServices = document.getElementById("services");
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (btnServices && secServices) {
+        btnServices.addEventListener("click", function (e) {
+          e.preventDefault();
+          secServices.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        });
+      }
+
+      var slides = [
+        {
+          beforeTitle: "Before - Overgrown Layers",
+          beforeText: "Heavy sides and no edge definition.",
+          afterTitle: "After - Textured Crop",
+          afterText: "Clean temple fade with sharp fringe structure.",
+          beforeGradient: "linear-gradient(145deg, #293343, #121c28)",
+          afterGradient: "linear-gradient(145deg, " + accentWash(0.42) + ", #14293b)"
+        },
+        {
+          beforeTitle: "Before - Flat Top Profile",
+          beforeText: "Lack of volume and weak contour near crown.",
+          afterTitle: "After - Fade + Volume Reset",
+          afterText: "Lifted top balance with mid fade and front texture.",
+          beforeGradient: "linear-gradient(145deg, #2c313c, #141a23)",
+          afterGradient: "linear-gradient(145deg, " + accentWash(0.45) + ", #162c40)"
+        },
+        {
+          beforeTitle: "Before - Unshaped Beard",
+          beforeText: "Cheek lines inconsistent with bulky lower growth.",
+          afterTitle: "After - Defined Beard Geometry",
+          afterText: "Clean cheek outline and a natural jawline taper.",
+          beforeGradient: "linear-gradient(145deg, #2a2f3a, #111722)",
+          afterGradient: "linear-gradient(145deg, " + accentWash(0.4) + ", #12293d)"
+        }
+      ];
+
+      var beforeShot = document.getElementById("before-shot");
+      var beforeTitle = document.getElementById("before-title");
+      var beforeText = document.getElementById("before-text");
+      var afterShot = document.getElementById("after-shot");
+      var afterTitle = document.getElementById("after-title");
+      var afterText = document.getElementById("after-text");
+      var prev = document.getElementById("ba-prev");
+      var next = document.getElementById("ba-next");
+      var dotsWrap = document.getElementById("ba-dots");
+
+      if (beforeShot && beforeTitle && beforeText && afterShot && afterTitle && afterText && prev && next && dotsWrap) {
+        var idx = 0;
+        var dots = [];
+
+        function render() {
+          var s = slides[idx];
+          beforeShot.style.background = s.beforeGradient;
+          beforeTitle.textContent = s.beforeTitle;
+          beforeText.textContent = s.beforeText;
+          afterShot.style.background = s.afterGradient;
+          afterTitle.textContent = s.afterTitle;
+          afterText.textContent = s.afterText;
+          dots.forEach(function (dot, i) {
+            var active = i === idx;
+            dot.classList.toggle("is-active", active);
+            dot.setAttribute("aria-current", active ? "true" : "false");
+          });
+        }
+
+        slides.forEach(function (_, i) {
+          var dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "dot";
+          dot.setAttribute("aria-label", "Go to showcase slide " + (i + 1));
+          dot.addEventListener("click", function () { idx = i; render(); });
+          dotsWrap.appendChild(dot);
+          dots.push(dot);
+        });
+
+        prev.addEventListener("click", function () { idx = (idx - 1 + slides.length) % slides.length; render(); });
+        next.addEventListener("click", function () { idx = (idx + 1) % slides.length; render(); });
+        render();
+      }
+
+      document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+    })();
+  </script>
+</body>
+</html>
